@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temporadas — Área27 Sinuca</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="seasons">
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <section id="season-current" class="card card-lg card-primary">
+        <span class="label-sm">Carregando temporada ativa...</span>
+      </section>
+      <section class="flex flex-col gap-md">
+        <h2 class="h2">Temporadas Anteriores</h2>
+        <div id="seasons-list" class="flex flex-col gap-md">
+          <div class="card card-low"><span class="label-sm">Carregando histórico de temporadas...</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

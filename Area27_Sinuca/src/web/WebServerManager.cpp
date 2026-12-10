@@ -67,26 +67,36 @@ bool checkAuthAny(ESP8266WebServer& srv) {
 bool WebServerManager::handleFileRead(String path) {
     if (path.endsWith("/")) path += "index.html";
 
+    auto sendGz = [this](const char* mime, const uint8_t* data, size_t len, bool cacheable) {
+        server.sendHeader("Content-Encoding", "gzip");
+        if (cacheable) {
+            server.sendHeader("Cache-Control", "public, max-age=3600");
+        }
+        server.send_P(200, mime, reinterpret_cast<PGM_P>(data), len);
+    };
+
+    if (path == "/css/app.css" || path == "/style.css") { sendGz("text/css", CSS_APP_GZ, CSS_APP_GZ_LEN, true); return true; }
+    if (path == "/js/api.js" || path == "/api.js") { sendGz("application/javascript", JS_API_GZ, JS_API_GZ_LEN, true); return true; }
+    if (path == "/js/app.js" || path == "/app.js") { sendGz("application/javascript", JS_APP_GZ, JS_APP_GZ_LEN, true); return true; }
+
     if (sysMgr.isAPMode()) {
-        if (path == "/style.css") { server.send_P(200, "text/css", CSS_STYLE); return true; }
-        server.send_P(200, "text/html", HTML_WIFI_CONFIG);
+        sendGz("text/html", HTML_WIFI_CONFIG_GZ, HTML_WIFI_CONFIG_GZ_LEN, false);
         return true;
     }
 
-    if (path == "/index.html") { server.send_P(200, "text/html", HTML_INDEX); return true; }
-    if (path == "/players.html") { server.send_P(200, "text/html", HTML_PLAYERS); return true; }
-    if (path == "/match.html") { server.send_P(200, "text/html", HTML_MATCH); return true; }
-    if (path == "/ranking.html") { server.send_P(200, "text/html", HTML_RANKING); return true; }
-    if (path == "/settings.html") { server.send_P(200, "text/html", HTML_SETTINGS); return true; }
-    if (path == "/about.html") { server.send_P(200, "text/html", HTML_ABOUT); return true; }
-    if (path == "/tv" || path == "/tv.html") { server.send_P(200, "text/html", HTML_TV); return true; }
-    if (path == "/profile.html") { server.send_P(200, "text/html", HTML_PROFILE); return true; }
-    if (path == "/hall.html") { server.send_P(200, "text/html", HTML_HALL); return true; }
-    if (path == "/championship.html") { server.send_P(200, "text/html", HTML_CHAMPIONSHIP); return true; }
-    if (path == "/wifi.html") { server.send_P(200, "text/html", HTML_WIFI_CONFIG); return true; }
-    if (path == "/style.css") { server.send_P(200, "text/css", CSS_STYLE); return true; }
-    if (path == "/app.js") { server.send_P(200, "application/javascript", JS_APP); return true; }
-    if (path == "/api.js") { server.send_P(200, "application/javascript", JS_API); return true; }
+    if (path == "/index.html") { sendGz("text/html", HTML_INDEX_GZ, HTML_INDEX_GZ_LEN, false); return true; }
+    if (path == "/players.html") { sendGz("text/html", HTML_PLAYERS_GZ, HTML_PLAYERS_GZ_LEN, false); return true; }
+    if (path == "/match.html") { sendGz("text/html", HTML_MATCH_GZ, HTML_MATCH_GZ_LEN, false); return true; }
+    if (path == "/ranking.html") { sendGz("text/html", HTML_RANKING_GZ, HTML_RANKING_GZ_LEN, false); return true; }
+    if (path == "/history.html") { sendGz("text/html", HTML_HISTORY_GZ, HTML_HISTORY_GZ_LEN, false); return true; }
+    if (path == "/seasons.html") { sendGz("text/html", HTML_SEASONS_GZ, HTML_SEASONS_GZ_LEN, false); return true; }
+    if (path == "/settings.html") { sendGz("text/html", HTML_SETTINGS_GZ, HTML_SETTINGS_GZ_LEN, false); return true; }
+    if (path == "/about.html") { sendGz("text/html", HTML_ABOUT_GZ, HTML_ABOUT_GZ_LEN, false); return true; }
+    if (path == "/tv" || path == "/tv.html") { sendGz("text/html", HTML_TV_GZ, HTML_TV_GZ_LEN, false); return true; }
+    if (path == "/profile.html") { sendGz("text/html", HTML_PROFILE_GZ, HTML_PROFILE_GZ_LEN, false); return true; }
+    if (path == "/hall.html") { sendGz("text/html", HTML_HALL_GZ, HTML_HALL_GZ_LEN, false); return true; }
+    if (path == "/championship.html") { sendGz("text/html", HTML_CHAMPIONSHIP_GZ, HTML_CHAMPIONSHIP_GZ_LEN, false); return true; }
+    if (path == "/wifi.html") { sendGz("text/html", HTML_WIFI_CONFIG_GZ, HTML_WIFI_CONFIG_GZ_LEN, false); return true; }
 
     return false;
 }
@@ -324,7 +334,7 @@ void WebServerManager::begin() {
     // Captive Portal Redirect & File Reader
     server.onNotFound([this]() {
         if (sysMgr.isAPMode()) {
-            server.send_P(200, "text/html", HTML_WIFI_CONFIG);
+            handleFileRead(server.uri());
         } else if (!handleFileRead(server.uri())) {
             server.send(404, "text/plain", "404: Arquivo nao encontrado");
         }

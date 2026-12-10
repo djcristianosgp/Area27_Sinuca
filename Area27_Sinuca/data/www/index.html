@@ -1,89 +1,60 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Área27 Sinuca</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Principal — Área27 Sinuca</title>
+  <link rel="stylesheet" href="css/app.css">
 </head>
-
-<body>
-
-  <div class="app-container">
-    <header class="header">
-      <div class="header-title">
-        <div class="logo-badge">🎱</div>
-        <h1>Área27 Sinuca</h1>
-      </div>
-      <div id="user-status-container"></div>
-    </header>
-
-    <main class="card-grid">
-      <a href="match.html" class="card-link">
-        <div class="card card-interactive">
-          <div class="card-icon">🎱</div>
-          <div class="card-title">Nova Partida</div>
+<body data-page="dashboard">
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <section aria-labelledby="dash-match-h">
+        <div class="flex items-center justify-between" style="margin-bottom:10px">
+          <h2 id="dash-match-h" class="h2">Partida em andamento</h2>
         </div>
-      </a>
-
-      <a href="tv.html" class="card-link">
-        <div class="card card-interactive"
-          style="border: 1px solid var(--primary); background: linear-gradient(135deg, #1e293b, #0f172a);">
-          <div class="card-icon">📺</div>
-          <div class="card-title" style="color: #38bdf8;">Painel TV</div>
+        <div id="dash-active-match">
+          <div class="card card-low"><span class="label-sm">Carregando estado da mesa...</span></div>
         </div>
-      </a>
+      </section>
 
-      <a href="players.html" class="card-link">
-        <div class="card card-interactive">
-          <div class="card-icon">👥</div>
-          <div class="card-title">Jogadores</div>
+      <section aria-label="Métricas do salão" class="grid grid-3">
+        <div class="card">
+          <span class="label-sm">Jogadores</span>
+          <div id="stat-players" class="h2 tabular">-</div>
         </div>
-      </a>
+        <div class="card">
+          <span class="label-sm">Partidas</span>
+          <div id="stat-matches" class="h2 tabular">-</div>
+        </div>
+        <div class="card">
+          <span class="label-sm">Temporada</span>
+          <div id="stat-season" class="h2 text-primary tabular">-</div>
+        </div>
+      </section>
 
-      <a href="ranking.html" class="card-link">
-        <div class="card card-interactive">
-          <div class="card-icon">🏆</div>
-          <div class="card-title">Ranking</div>
+      <section aria-labelledby="dash-top3-h">
+        <div class="flex items-center justify-between" style="margin-bottom:10px">
+          <h2 id="dash-top3-h" class="h2">Líderes do Ranking</h2>
+          <a href="ranking.html" class="label-sm text-primary">Ver completo</a>
         </div>
-      </a>
+        <div id="dash-top3" class="grid sm-grid-3">
+          <div class="card card-low"><span class="label-sm">Carregando ranking...</span></div>
+        </div>
+      </section>
 
-      <a href="hall.html" class="card-link">
-        <div class="card card-interactive">
-          <div class="card-icon">🏛️</div>
-          <div class="card-title">Hall da Fama</div>
+      <section aria-labelledby="dash-recent-h">
+        <div class="flex items-center justify-between" style="margin-bottom:10px">
+          <h2 id="dash-recent-h" class="h2">Últimos resultados</h2>
+          <a href="history.html" class="label-sm text-primary">Histórico</a>
         </div>
-      </a>
-
-      <a href="championship.html" class="card-link">
-        <div class="card card-interactive">
-          <div class="card-icon">🎯</div>
-          <div class="card-title">Campeonato</div>
+        <div id="dash-recent">
+          <div class="card card-low"><span class="label-sm">Carregando resultados...</span></div>
         </div>
-      </a>
-
-      <a href="settings.html" class="card-link">
-        <div class="card card-interactive">
-          <div class="card-icon">⚙️</div>
-          <div class="card-title">Configurações</div>
-        </div>
-      </a>
-
-      <a href="about.html" class="card-link">
-        <div class="card card-interactive">
-          <div class="card-icon">ℹ️</div>
-          <div class="card-title">Sobre</div>
-        </div>
-      </a>
+      </section>
     </main>
-
-    <footer class="footer">
-      Área27 Sinuca &bull; ESP8266 Edition v2.0.7
-    </footer>
   </div>
-
-  <script src="app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
 </body>
-
 </html>

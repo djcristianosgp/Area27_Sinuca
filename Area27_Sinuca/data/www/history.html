@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico de Partidas — Área27 Sinuca</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="history">
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <section class="grid sm-grid-2">
+        <select id="filter-player" class="select" aria-label="Filtrar por jogador">
+          <option value="">Todos os jogadores</option>
+        </select>
+        <select id="filter-type" class="select" aria-label="Filtrar por modalidade">
+          <option value="">Todas as modalidades</option>
+          <option value="par_impar_2p">Par ou Ímpar (2 jogadores)</option>
+          <option value="par_impar_4p">Par ou Ímpar (Duplas)</option>
+          <option value="5_bolas_3p">Five Balls (3 jogadores)</option>
+        </select>
+      </section>
+      <section id="history-list" class="flex flex-col gap-md">
+        <div class="card card-low"><span class="label-sm">Carregando histórico...</span></div>
+      </section>
+      <button type="button" id="btn-history-more" class="btn btn-secondary hidden">Carregar mais</button>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

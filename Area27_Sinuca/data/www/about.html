@@ -1,64 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Sobre - Área27 Sinuca</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — Área27 Sinuca</title>
+  <link rel="stylesheet" href="css/app.css">
 </head>
-
-<body>
-
-  <div class="app-container">
-    <header class="header">
-      <div class="header-title">
-        <div class="logo-badge">ℹ️</div>
-        <h1>Sobre</h1>
-      </div>
-      <a href="index.html" class="back-btn">← Voltar</a>
-    </header>
-
-    <main>
-      <div class="card" style="text-align: center; padding: 24px 20px;">
-        <div style="font-size: 3rem; margin-bottom: 12px;">🎱</div>
-        <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; color: var(--primary);">Área27 Sinuca</h2>
-        <p style="color: var(--gold); font-weight: 700; font-size: 1.1rem; margin-bottom: 20px;">Versão v2.0.7</p>
-
-        <div
-          style="background: #161616; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 20px; text-align: left; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem;">
-          <div><strong style="color: var(--text-muted);">Versão Instalada:</strong> <span
-              style="color: var(--gold); font-weight:700;">v2.0.7</span></div>
-          <div><strong style="color: var(--text-muted);">Última Atualização:</strong> <span
-              style="color: #4ade80; font-weight:700;">03/08/2026</span></div>
-          <div><strong style="color: var(--text-muted);">Plataforma:</strong> ESP8266 (Wi-Fi + LittleFS + Web Server)
-          </div>
-          <div><strong style="color: var(--text-muted);">Desenvolvido por:</strong> Área27 Team</div>
-          <div><strong style="color: var(--text-muted);">Recursos:</strong> TV Dashboard, Ranking ELO, Medalhas, Hall da
-            Fama, Torneios, OTA GitHub</div>
+<body data-page="about">
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content page-narrow">
+      <section class="card card-lg">
+        <h2 class="h2">Área27 Sinuca — Edição ESP8266</h2>
+        <p class="label-sm">Sistema embarcado local de gestão de partidas, ranking ELO e painel TV para clubes e salões de sinuca.</p>
+        <div class="grid grid-2 card card-low">
+          <div><span class="label-sm">Versão</span><div class="mono h3 text-primary">v2.0.7</div></div>
+          <div><span class="label-sm">Hardware</span><div class="mono h3">ESP8266 (1MB)</div></div>
         </div>
-
-        <div id="about-update-status" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;"></div>
-
-        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
-          <button id="btn-about-check-update" class="btn btn-secondary" style="height:44px;">🔍 Buscar
-            Atualizações</button>
-          <button id="btn-about-start-update" class="btn btn-primary hidden"
-            style="height:44px; background:var(--success-color);">🚀 Atualizar Agora (GitHub)</button>
-        </div>
-
-        <a href="index.html" class="btn btn-secondary"
-          style="text-decoration: none; height:44px; display:flex; align-items:center; justify-content:center;">Ir para
-          a Página Inicial</a>
-      </div>
+        <p id="about-status" class="label-sm">Verificando versão...</p>
+      </section>
     </main>
-
-    <footer class="footer">
-      Área27 Sinuca &bull; ESP8266 Edition v2.0.7
-    </footer>
   </div>
-
-  <script src="app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
 </body>
-
 </html>

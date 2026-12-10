@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Partida — Área27 Sinuca</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#20C875',
+        'on-primary': '#00210E',
+        'primary-container': '#123D2A',
+        'on-primary-container': '#C2FFD1',
+        'secondary': '#254F3A',
+        'on-secondary': '#EEF2EE',
+        'secondary-container': '#191F1B',
+        'on-secondary-container': '#929D95',
+        'gold': '#E5B94B',
+        'on-gold': '#251A00',
+        'gold-container': '#3F2E00',
+        'on-gold-container': '#FFDF99',
+        'surface': '#101412',
+        'surface-container-low': '#191F1B',
+        'surface-container': '#202923',
+        'surface-container-high': '#263329',
+        'on-surface': '#F4F7F4',
+        'on-surface-variant': '#929D95',
+        'outline': '#3C4A3F',
+        'outline-variant': '#263329',
+        'error': '#E05252',
+        'on-error': '#101412',
+        'error-text': '#FF8985',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'silver': '#C4C7C4',
+        'bronze': '#D0A639',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Desktop Compact Sidebar -->
+    <aside class="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:inset-y-0 bg-surface-container-low border-r border-outline-variant z-30">
+      <div class="flex items-center gap-gutter-md px-gutter-lg py-gutter-lg border-b border-outline-variant">
+        <div class="w-9 h-9 rounded-md bg-primary-container border border-outline flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="#20C875" stroke-width="2"></circle>
+            <circle cx="12" cy="12" r="4" fill="#F4F7F4"></circle>
+            <text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#101412" font-family="monospace">8</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="font-headline text-title-md text-on-surface leading-tight">Área27 Sinuca</p>
+          <p class="font-mono text-mono-sm text-on-surface-variant">ESP-01 • Local</p>
+        </div>
+      </div>
+      <nav class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs" aria-label="Navegação principal">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Painel</span>
+        </a>
+        <a href="../active-match/ActiveMatch.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sports_score</span>
+          <span>Partidas</span>
+        </a>
+        <a href="../ranking/Ranking.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span>Ranking</span>
+        </a>
+        <a href="../players/Players.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+          <span>Jogadores</span>
+        </a>
+        <a href="../match-history/MatchHistory.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+          <span>Histórico</span>
+        </a>
+        <a href="../hall-of-fame/HallOfFame.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+          <span>Hall da Fama</span>
+        </a>
+        <a href="../championship/Championship.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">military_tech</span>
+          <span>Campeonato</span>
+        </a>
+        <a href="../seasons/Seasons.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+          <span>Temporadas</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Configurações</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="flex-1 lg:pl-60 flex flex-col min-h-[884px] pb-20 lg:pb-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <!-- Contextual Task Flow Header -->
+      <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline-variant px-page-margin lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../dashboard/Dashboard.html" aria-label="Voltar ao painel" class="w-10 h-10 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-title-lg text-on-surface">Nova Partida</h1>
+            <p class="text-label-sm text-on-surface-variant">Configure a mesa ou entre com código</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-3xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-lg lg:py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Quick Join by Code -->
+        <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">qr_code</span>
+            <h2 class="font-headline text-title-md text-on-surface">Entrar em sala existente</h2>
+          </div>
+          <div class="flex gap-gutter-sm">
+            <input type="text" placeholder="Código (ex.: A27-41)" class="min-h-[44px] flex-1 rounded-md bg-surface-container-low border border-outline px-gutter-md font-mono text-mono-md text-on-surface uppercase placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            <a href="../active-match/ActiveMatch.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-md bg-surface-container-high border border-outline text-label-lg text-on-surface hover:bg-primary-container">Entrar</a>
+          </div>
+        </section>
+
+        <!-- Step 1: Select Format -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-on-surface">1. Formato da partida</h2>
+          <div class="grid grid-cols-1 gap-gutter-sm" role="radiogroup" aria-label="Formato da partida">
+            <button type="button" onclick="selectFormat(&#39;2p&#39;, this)" class="format-btn text-left bg-primary-container border border-primary rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md min-h-[64px]">
+              <div>
+                <p class="text-title-md text-on-primary-container">Par ou Ímpar — 2 jogadores</p>
+                <p class="text-label-sm text-on-primary-container">Duelo clássico 1x1</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">check_circle</span>
+            </button>
+
+            <button type="button" onclick="selectFormat(&#39;4p&#39;, this)" class="format-btn text-left bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md min-h-[64px]">
+              <div>
+                <p class="text-title-md text-on-surface">Par ou Ímpar — 4 jogadores (Duplas)</p>
+                <p class="text-label-sm text-on-surface-variant">Duas duplas (2x2)</p>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant text-[22px]" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+
+            <button type="button" onclick="selectFormat(&#39;3p&#39;, this)" class="format-btn text-left bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md min-h-[64px]">
+              <div>
+                <p class="text-title-md text-on-surface">Five Balls — 3 jogadores</p>
+                <p class="text-label-sm text-on-surface-variant">Todos contra todos com 5 bolas</p>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant text-[22px]" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 2: Room Code & Acceptance Status -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-on-surface">2. Jogadores e convites</h2>
+            <span class="font-mono text-mono-md text-primary bg-primary-container px-gutter-md py-gutter-xs rounded-sm tabular-nums">CÓDIGO: #A27-58</span>
+          </div>
+
+          <!-- Adaptive Slots -->
+          <div id="slots-container" class="flex flex-col gap-gutter-sm">
+            <!-- Slot 1 (Host) -->
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container text-label-sm">Ímpar</span>
+                <div>
+                  <p class="text-title-md text-on-surface">Rafael &#34;Tigre&#34;</p>
+                  <p class="text-label-sm text-on-surface-variant">Anfitrião • 1.482 ELO</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs text-label-sm text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span>Confirmado</span>
+              </span>
+            </div>
+
+            <!-- Slot 2 -->
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md flex-1">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant text-label-sm">Par</span>
+                <select aria-label="Selecionar jogador 2" class="min-h-[44px] flex-1 rounded-md bg-surface-container-low border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>Bruno Mendes (1.435 ELO)</option>
+                  <option>Lucas &#34;Ceará&#34; (1.398 ELO)</option>
+                  <option>Diego Ferreira (1.340 ELO)</option>
+                </select>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs text-label-sm text-gold shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                <span>Aguardando</span>
+              </span>
+            </div>
+
+            <!-- Extra Slots (visible for 4p or 3p) -->
+            <div id="slot-3" class="hidden bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md flex-1">
+                <span id="slot-3-tag" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container text-label-sm">Ímpar</span>
+                <select aria-label="Selecionar jogador 3" class="min-h-[44px] flex-1 rounded-md bg-surface-container-low border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>Lucas &#34;Ceará&#34; (1.398 ELO)</option>
+                  <option>Diego Ferreira (1.340 ELO)</option>
+                  <option>Matheus Oliveira (1.295 ELO)</option>
+                </select>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs text-label-sm text-primary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span>Aceito</span>
+              </span>
+            </div>
+
+            <div id="slot-4" class="hidden bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md flex-1">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant text-label-sm">Par</span>
+                <select aria-label="Selecionar jogador 4" class="min-h-[44px] flex-1 rounded-md bg-surface-container-low border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>Diego Ferreira (1.340 ELO)</option>
+                  <option>Thiago &#34;Baiano&#34; (1.260 ELO)</option>
+                </select>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs text-label-sm text-gold shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                <span>Pendente</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary Action (Thumb-friendly) -->
+        <div class="pt-gutter-sm">
+          <a href="../active-match/ActiveMatch.html" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl rounded-md bg-primary text-on-primary text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">play_arrow</span>
+            <span>Iniciar partida na mesa</span>
+          </a>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-low border-t border-outline-variant grid grid-cols-5 h-16" aria-label="Navegação inferior">
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="text-label-sm">Início</span>
+      </a>
+      <a href="../active-match/ActiveMatch.html" class="flex flex-col items-center justify-center gap-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sports_score</span>
+        <span class="text-label-sm">Partidas</span>
+      </a>
+      <a href="../ranking/Ranking.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+        <span class="text-label-sm">Ranking</span>
+      </a>
+      <a href="../players/Players.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+        <span class="text-label-sm">Jogadores</span>
+      </a>
+      <button type="button" onclick="document.getElementById(&#39;more-sheet&#39;).classList.toggle(&#39;hidden&#39;)" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        <span class="text-label-sm">Mais</span>
+      </button>
+    </nav>
+
+    <!-- Mobile "Mais" Drawer Sheet -->
+    <div id="more-sheet" class="hidden lg:hidden fixed inset-0 z-40 bg-surface/80 flex items-end">
+      <div class="w-full bg-surface-container-low border-t border-outline rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-on-surface">Mais opções</h2>
+          <button type="button" onclick="document.getElementById(&#39;more-sheet&#39;).classList.add(&#39;hidden&#39;)" aria-label="Fechar menu" class="w-10 h-10 rounded-md bg-surface-container flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../match-history/MatchHistory.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">history</span>
+            <span>Histórico</span>
+          </a>
+          <a href="../hall-of-fame/HallOfFame.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">emoji_events</span>
+            <span>Hall da Fama</span>
+          </a>
+          <a href="../championship/Championship.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">military_tech</span>
+            <span>Campeonato</span>
+          </a>
+          <a href="../seasons/Seasons.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">calendar_month</span>
+            <span>Temporadas</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">settings</span>
+            <span>Configurações</span>
+          </a>
+          <a href="../tv-dashboard/TvDashboard.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">tv</span>
+            <span>Painel TV</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function selectFormat(mode, btn) {
+      var btns = document.querySelectorAll('.format-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].className = 'format-btn text-left bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md min-h-[64px]';
+        btns[i].querySelector('.material-symbols-outlined').textContent = 'radio_button_unchecked';
+        btns[i].querySelector('.material-symbols-outlined').className = 'material-symbols-outlined text-on-surface-variant text-[22px]';
+      }
+      btn.className = 'format-btn text-left bg-primary-container border border-primary rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md min-h-[64px]';
+      btn.querySelector('.material-symbols-outlined').textContent = 'check_circle';
+      btn.querySelector('.material-symbols-outlined').className = 'material-symbols-outlined text-primary text-[22px]';
+
+      var s3 = document.getElementById('slot-3');
+      var s4 = document.getElementById('slot-4');
+      var s3tag = document.getElementById('slot-3-tag');
+      if (mode === '2p') {
+        s3.classList.add('hidden');
+        s4.classList.add('hidden');
+      } else if (mode === '4p') {
+        s3.classList.remove('hidden');
+        s4.classList.remove('hidden');
+        s3tag.textContent = 'Ímpar';
+      } else if (mode === '3p') {
+        s3.classList.remove('hidden');
+        s4.classList.add('hidden');
+        s3tag.textContent = 'J3';
+      }
+    }
+  </script>
+
+
+</body></html>

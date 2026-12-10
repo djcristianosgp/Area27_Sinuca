@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel TV — Área27 Sinuca</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#20C875',
+        'on-primary': '#00210E',
+        'primary-container': '#123D2A',
+        'on-primary-container': '#C2FFD1',
+        'secondary': '#254F3A',
+        'on-secondary': '#EEF2EE',
+        'secondary-container': '#191F1B',
+        'on-secondary-container': '#929D95',
+        'gold': '#E5B94B',
+        'on-gold': '#251A00',
+        'gold-container': '#3F2E00',
+        'on-gold-container': '#FFDF99',
+        'surface': '#101412',
+        'surface-container-low': '#191F1B',
+        'surface-container': '#202923',
+        'surface-container-high': '#263329',
+        'on-surface': '#F4F7F4',
+        'on-surface-variant': '#929D95',
+        'outline': '#3C4A3F',
+        'outline-variant': '#263329',
+        'error': '#E05252',
+        'on-error': '#101412',
+        'error-text': '#FF8985',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'silver': '#C4C7C4',
+        'bronze': '#D0A639',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] p-gutter-xl flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- TV Header -->
+  <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-lg">
+    <div class="flex items-center gap-gutter-lg">
+      <div class="w-14 h-14 rounded-lg bg-primary-container border border-primary flex items-center justify-center shrink-0">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="#20C875" stroke-width="2"></circle>
+          <circle cx="12" cy="12" r="4" fill="#F4F7F4"></circle>
+          <text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#101412" font-family="monospace">8</text>
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-headline text-display-lg text-on-surface">ÁREA27 SINUCA</h1>
+        <p class="text-title-lg text-on-surface-variant">Temporada 04 — Verão 2026 • Painel ao Vivo</p>
+      </div>
+    </div>
+    <div class="text-right">
+      <p class="font-mono text-display-lg text-primary tabular-nums">21:18</p>
+      <p class="font-mono text-mono-md text-on-surface-variant">http://192.168.1.27</p>
+    </div>
+  </header>
+
+  <!-- Main Landscape TV Grid -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+    <!-- Left Column: Ranking Leaderboard (7 cols) -->
+    <section aria-label="Ranking ao vivo" class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-lg text-on-surface">Ranking Geral</h2>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container text-label-lg">Top 6</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm flex-1 justify-between">
+        <!-- 1st -->
+        <div class="bg-surface-container-low border border-gold rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-lg">
+            <span class="w-11 h-11 rounded-full bg-gold text-on-gold font-mono text-mono-lg flex items-center justify-center tabular-nums">1</span>
+            <div>
+              <p class="font-headline text-headline-md text-on-surface">Rafael &#34;Tigre&#34;</p>
+              <p class="text-body-md text-on-surface-variant">24V • 6D • Sequência 5V</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="font-mono text-mono-lg text-gold tabular-nums">1.482</p>
+            <p class="text-label-lg text-primary">▲ 1</p>
+          </div>
+        </div>
+
+        <!-- 2nd -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-lg">
+            <span class="w-11 h-11 rounded-full bg-surface-container-high text-silver font-mono text-mono-lg flex items-center justify-center tabular-nums">2</span>
+            <div>
+              <p class="font-headline text-headline-md text-on-surface">Bruno Mendes</p>
+              <p class="text-body-md text-on-surface-variant">19V • 8D • Sequência 2V</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="font-mono text-mono-lg text-on-surface tabular-nums">1.435</p>
+            <p class="text-label-lg text-error-text">▼ 1</p>
+          </div>
+        </div>
+
+        <!-- 3rd -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-lg">
+            <span class="w-11 h-11 rounded-full bg-surface-container-high text-bronze font-mono text-mono-lg flex items-center justify-center tabular-nums">3</span>
+            <div>
+              <p class="font-headline text-headline-md text-on-surface">Lucas &#34;Ceará&#34;</p>
+              <p class="text-body-md text-on-surface-variant">18V • 10D • Sequência 3V</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="font-mono text-mono-lg text-on-surface tabular-nums">1.398</p>
+            <p class="text-label-lg text-on-surface-variant">—</p>
+          </div>
+        </div>
+
+        <!-- 4th -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-lg">
+            <span class="w-11 h-11 rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-lg flex items-center justify-center tabular-nums">4</span>
+            <div>
+              <p class="font-headline text-title-lg text-on-surface">Diego Ferreira</p>
+              <p class="text-body-md text-on-surface-variant">14V • 11D</p>
+            </div>
+          </div>
+          <p class="font-mono text-mono-lg text-on-surface tabular-nums">1.340</p>
+        </div>
+
+        <!-- 5th -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-lg">
+            <span class="w-11 h-11 rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-lg flex items-center justify-center tabular-nums">5</span>
+            <div>
+              <p class="font-headline text-title-lg text-on-surface">Matheus Oliveira</p>
+              <p class="text-body-md text-on-surface-variant">12V • 12D</p>
+            </div>
+          </div>
+          <p class="font-mono text-mono-lg text-on-surface tabular-nums">1.295</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Active Match & Recent Results (5 cols) -->
+    <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+      <!-- Active Match -->
+      <section aria-label="Partida em andamento" class="bg-primary-container border-2 border-primary rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <span class="text-title-md text-primary uppercase tracking-wider font-semibold">Partida na Mesa</span>
+          <span class="font-mono text-mono-lg text-on-primary-container tabular-nums">#A27-41</span>
+        </div>
+        <p class="text-body-lg text-on-primary-container">Par ou Ímpar • 2 jogadores</p>
+        <div class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-headline-md text-on-surface">Rafael &#34;Tigre&#34;</span>
+            <span class="font-mono text-mono-md text-primary">Ímpar • 1.482</span>
+          </div>
+          <div class="border-t border-outline-variant pt-gutter-md flex items-center justify-between">
+            <span class="font-headline text-headline-md text-on-surface">Bruno Mendes</span>
+            <span class="font-mono text-mono-md text-on-surface-variant">Par • 1.435</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Results -->
+      <section aria-label="Últimos resultados" class="flex-1 bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface">Últimos Resultados</h2>
+        <div class="flex flex-col gap-gutter-md divide-y divide-outline-variant">
+          <div class="pt-gutter-xs flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="text-title-lg text-on-surface"><span class="text-primary">Rafael &#34;Tigre&#34;</span> v. Diego</p>
+              <p class="text-body-md text-on-surface-variant">20:45 • 3 bolas restantes</p>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums">+16 ELO</span>
+          </div>
+          <div class="pt-gutter-md flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="text-title-lg text-on-surface"><span class="text-primary">Lucas &#34;Ceará&#34;</span> v. Matheus &amp; Thiago</p>
+              <p class="text-body-md text-on-surface-variant">19:50 • Five Balls</p>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums">+22 ELO</span>
+          </div>
+          <div class="pt-gutter-md flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="text-title-lg text-on-surface"><span class="text-primary">Bruno &amp; Diego</span> v. Rafael &amp; Thiago</p>
+              <p class="text-body-md text-gold">Ontem • Capote (7 bolas)</p>
+            </div>
+            <span class="font-mono text-mono-md text-gold tabular-nums">+19 ELO</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+
+</body></html>

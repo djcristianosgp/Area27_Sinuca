@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do Jogador — Área27 Sinuca</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#20C875',
+        'on-primary': '#00210E',
+        'primary-container': '#123D2A',
+        'on-primary-container': '#C2FFD1',
+        'secondary': '#254F3A',
+        'on-secondary': '#EEF2EE',
+        'secondary-container': '#191F1B',
+        'on-secondary-container': '#929D95',
+        'gold': '#E5B94B',
+        'on-gold': '#251A00',
+        'gold-container': '#3F2E00',
+        'on-gold-container': '#FFDF99',
+        'surface': '#101412',
+        'surface-container-low': '#191F1B',
+        'surface-container': '#202923',
+        'surface-container-high': '#263329',
+        'on-surface': '#F4F7F4',
+        'on-surface-variant': '#929D95',
+        'outline': '#3C4A3F',
+        'outline-variant': '#263329',
+        'error': '#E05252',
+        'on-error': '#101412',
+        'error-text': '#FF8985',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'silver': '#C4C7C4',
+        'bronze': '#D0A639',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Desktop Compact Sidebar -->
+    <aside class="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:inset-y-0 bg-surface-container-low border-r border-outline-variant z-30">
+      <div class="flex items-center gap-gutter-md px-gutter-lg py-gutter-lg border-b border-outline-variant">
+        <div class="w-9 h-9 rounded-md bg-primary-container border border-outline flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="#20C875" stroke-width="2"></circle>
+            <circle cx="12" cy="12" r="4" fill="#F4F7F4"></circle>
+            <text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#101412" font-family="monospace">8</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="font-headline text-title-md text-on-surface leading-tight">Área27 Sinuca</p>
+          <p class="font-mono text-mono-sm text-on-surface-variant">ESP-01 • Local</p>
+        </div>
+      </div>
+      <nav class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs" aria-label="Navegação principal">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Painel</span>
+        </a>
+        <a href="../active-match/ActiveMatch.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_score</span>
+          <span>Partidas</span>
+        </a>
+        <a href="../ranking/Ranking.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span>Ranking</span>
+        </a>
+        <a href="../players/Players.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+          <span>Jogadores</span>
+        </a>
+        <a href="../match-history/MatchHistory.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+          <span>Histórico</span>
+        </a>
+        <a href="../hall-of-fame/HallOfFame.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+          <span>Hall da Fama</span>
+        </a>
+        <a href="../championship/Championship.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">military_tech</span>
+          <span>Campeonato</span>
+        </a>
+        <a href="../seasons/Seasons.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+          <span>Temporadas</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Configurações</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="flex-1 lg:pl-60 flex flex-col min-h-[884px] pb-20 lg:pb-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <!-- Contextual Detail Header -->
+      <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline-variant px-page-margin lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../players/Players.html" aria-label="Voltar para jogadores" class="w-10 h-10 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-title-lg text-on-surface">Perfil do Jogador</h1>
+            <p class="text-label-sm text-on-surface-variant">Ficha esportiva e histórico</p>
+          </div>
+        </div>
+        <a href="../match-creation/MatchCreation.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-md rounded-md bg-primary text-on-primary text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_score</span>
+          <span>Desafiar</span>
+        </a>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-lg lg:py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Sports Player Hero Card -->
+        <section class="bg-surface-container border border-outline rounded-xl p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="w-16 h-16 rounded-full bg-gold-container border-2 border-gold text-gold font-headline text-headline-md flex items-center justify-center shrink-0">RT</div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Rafael &#34;Tigre&#34; Silva</h2>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-gold-container text-on-gold-container text-label-sm font-semibold">#1 Ranking</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant">Aproveitamento de 80% • 30 partidas disputadas</p>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between sm:flex-col sm:items-end gap-gutter-xs">
+            <span class="text-label-sm text-on-surface-variant uppercase tracking-wider">ELO Atual</span>
+            <span class="font-mono text-mono-lg text-primary tabular-nums">1.482</span>
+          </div>
+        </section>
+
+        <!-- Stats Grid -->
+        <section aria-label="Estatísticas do jogador" class="grid grid-cols-2 md:grid-cols-3 gap-gutter-md">
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-on-surface-variant">Vitórias / Derrotas</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums"><span class="text-primary">24V</span> / <span class="text-error-text">6D</span></p>
+            <span class="text-label-sm text-on-surface-variant">80% de aproveitamento</span>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-on-surface-variant">Sequência atual</span>
+            <p class="font-headline text-headline-md text-primary tabular-nums">5 vitórias</p>
+            <span class="text-label-sm text-on-surface-variant">Invicto há 9 dias</span>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-on-surface-variant">Melhor sequência</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums">8 vitórias</p>
+            <span class="text-label-sm text-on-surface-variant">Recorde na Temporada 03</span>
+          </article>
+
+          <article class="bg-surface-container border border-gold-container rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-on-surface-variant">Títulos conquistados</span>
+            <p class="font-headline text-headline-md text-gold tabular-nums">3 títulos</p>
+            <span class="text-label-sm text-on-surface-variant">2 Temporadas • 1 Torneio</span>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-on-surface-variant">Capotes aplicados</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums">7</p>
+            <span class="text-label-sm text-on-surface-variant">23% das vitórias</span>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-on-surface-variant">Pico de ELO</span>
+            <p class="font-mono text-headline-md text-on-surface tabular-nums">1.495</p>
+            <span class="text-label-sm text-on-surface-variant">Alcançado em 04/12/2026</span>
+          </article>
+        </section>
+
+        <!-- Recent Matches for Player -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-lg text-on-surface">Últimas partidas</h3>
+            <a href="../match-history/MatchHistory.html" class="text-label-lg text-primary hover:underline">Ver todas</a>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-lg divide-y divide-outline-variant">
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <p class="text-body-md text-on-surface">Vitória vs. Diego Ferreira</p>
+                <p class="text-label-sm text-on-surface-variant">Par ou Ímpar • Hoje, 20:45 • 3 bolas restantes</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary tabular-nums">+16 ELO</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <p class="text-body-md text-on-surface">Derrota (Duplas) vs. Bruno &amp; Diego</p>
+                <p class="text-label-sm text-on-surface-variant">Par ou Ímpar Duplas • Ontem, 22:15 • Capote</p>
+              </div>
+              <span class="font-mono text-mono-sm text-error-text tabular-nums">-19 ELO</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <p class="text-body-md text-on-surface">Vitória vs. Lucas &#34;Ceará&#34;</p>
+                <p class="text-label-sm text-on-surface-variant">Par ou Ímpar • 08/12/2026 • 2 bolas restantes</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary tabular-nums">+14 ELO</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-low border-t border-outline-variant grid grid-cols-5 h-16" aria-label="Navegação inferior">
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="text-label-sm">Início</span>
+      </a>
+      <a href="../active-match/ActiveMatch.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sports_score</span>
+        <span class="text-label-sm">Partidas</span>
+      </a>
+      <a href="../ranking/Ranking.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+        <span class="text-label-sm">Ranking</span>
+      </a>
+      <a href="../players/Players.html" class="flex flex-col items-center justify-center gap-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+        <span class="text-label-sm">Jogadores</span>
+      </a>
+      <button type="button" onclick="document.getElementById(&#39;more-sheet&#39;).classList.toggle(&#39;hidden&#39;)" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        <span class="text-label-sm">Mais</span>
+      </button>
+    </nav>
+
+    <!-- Mobile "Mais" Drawer Sheet -->
+    <div id="more-sheet" class="hidden lg:hidden fixed inset-0 z-40 bg-surface/80 flex items-end">
+      <div class="w-full bg-surface-container-low border-t border-outline rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-on-surface">Mais opções</h2>
+          <button type="button" onclick="document.getElementById(&#39;more-sheet&#39;).classList.add(&#39;hidden&#39;)" aria-label="Fechar menu" class="w-10 h-10 rounded-md bg-surface-container flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../match-history/MatchHistory.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">history</span>
+            <span>Histórico</span>
+          </a>
+          <a href="../hall-of-fame/HallOfFame.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">emoji_events</span>
+            <span>Hall da Fama</span>
+          </a>
+          <a href="../championship/Championship.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">military_tech</span>
+            <span>Campeonato</span>
+          </a>
+          <a href="../seasons/Seasons.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">calendar_month</span>
+            <span>Temporadas</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">settings</span>
+            <span>Configurações</span>
+          </a>
+          <a href="../tv-dashboard/TvDashboard.html" class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">tv</span>
+            <span>Painel TV</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -23,6 +23,9 @@ public:
     
     bool loadHistory(MatchHistoryItem history[], int& historyCount);
     bool saveHistory(MatchHistoryItem history[], int historyCount);
+
+    bool loadSeasons(SeasonRecord seasons[], int& seasonCount);
+    bool saveSeasons(SeasonRecord seasons[], int seasonCount);
     
     String exportBackup();
     bool importBackup(const String& payload);

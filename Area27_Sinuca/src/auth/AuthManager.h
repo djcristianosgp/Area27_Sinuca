@@ -24,6 +24,7 @@ private:
     int failedAttempts;
 
     String generateToken();
+    int allocSessionSlot();
 
 public:
     AuthManager();

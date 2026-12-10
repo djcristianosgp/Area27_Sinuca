@@ -28,18 +28,28 @@ void AuthManager::begin() {
 }
 
 String AuthManager::hashPin(const String& pin) {
-    // Simple SHA1 hash of the PIN + a fixed salt for Area27
-    String salt = "Area27_Salt_";
-    return sha1(salt + pin);
+    // Iterated SHA1 with salt (64 rounds) — lightweight for ESP8266 80MHz
+    String digest = "Area27_Salt_v2_" + pin;
+    for (int i = 0; i < 64; i++) {
+        digest = sha1(digest + pin);
+    }
+    return "v2:" + digest;
 }
 
 bool AuthManager::verifyPin(const String& pin, const String& storedHash) {
-    if (storedHash.length() == 0) return false;
-    // For backwards compatibility during migration phase, if storedHash is length 4, it's plaintext
+    if (storedHash.length() == 0 || pin.length() == 0) return false;
+    if (storedHash.startsWith("v2:")) {
+        return hashPin(pin) == storedHash;
+    }
+    // Legacy v1 SHA1 ("Area27_Salt_" + pin)
+    if (storedHash.length() == 40) {
+        return sha1("Area27_Salt_" + pin) == storedHash;
+    }
+    // Legacy plaintext fallback during migration
     if (storedHash.length() == 4) {
         return storedHash == pin;
     }
-    return hashPin(pin) == storedHash;
+    return false;
 }
 
 bool AuthManager::isAdminConfigured() const {
@@ -48,24 +58,44 @@ bool AuthManager::isAdminConfigured() const {
 
 bool AuthManager::configureAdminPin(const String& newPin) {
     if (newPin.length() < 4) return false;
-    adminHash = hashPin(newPin);
-    
-    File file = LittleFS.open("/admin.hash", "w");
+    String newHash = hashPin(newPin);
+
+    File file = LittleFS.open("/admin.hash.tmp", "w");
     if (!file) return false;
-    file.print(adminHash + "\n");
+    file.print(newHash + "\n");
     file.close();
-    
+
+    if (LittleFS.exists("/admin.hash")) LittleFS.remove("/admin.hash");
+    if (!LittleFS.rename("/admin.hash.tmp", "/admin.hash")) return false;
+
+    adminHash = newHash;
     adminConfigured = true;
     return true;
 }
 
 String AuthManager::generateToken() {
     const char chars[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    const size_t nChars = sizeof(chars) - 1;
     String token = "";
+    token.reserve(32);
     for (int i = 0; i < 32; i++) {
-        token += chars[random(0, sizeof(chars) - 1)];
+        uint32_t rnd = ESP.random();
+        token += chars[rnd % nChars];
     }
     return token;
+}
+
+int AuthManager::allocSessionSlot() {
+    int oldestIdx = 0;
+    unsigned long minExp = sessions[0].expiresAt;
+    for (int i = 0; i < MAX_SESSIONS; i++) {
+        if (!sessions[i].active) return i;
+        if (sessions[i].expiresAt < minExp) {
+            minExp = sessions[i].expiresAt;
+            oldestIdx = i;
+        }
+    }
+    return oldestIdx;
 }
 
 bool AuthManager::isRateLimited() {
@@ -77,8 +107,7 @@ bool AuthManager::isRateLimited() {
             resetFailedAttempts();
         }
     } else if (failedAttempts > 0) {
-        // Progressive delay: 1s, 2s, 3s...
-        unsigned long delayTime = failedAttempts * 1000;
+        unsigned long delayTime = failedAttempts * 1000UL;
         if (millis() - lastFailedAttempt < delayTime) {
             return true;
         }
@@ -100,34 +129,21 @@ bool AuthManager::loginAdmin(const String& pin, String& outToken) {
     cleanupSessions();
     if (isRateLimited()) return false;
 
+    bool valid = false;
     if (!adminConfigured) {
-        // Fallback default admin if not configured (should trigger configuration flow in frontend)
-        if (pin == "0000") {
-            resetFailedAttempts();
-            outToken = generateToken();
-            // Find empty session
-            for (int i = 0; i < MAX_SESSIONS; i++) {
-                if (!sessions[i].active) {
-                    sessions[i] = {outToken, -1, millis() + SESSION_DURATION, true};
-                    return true;
-                }
-            }
-        }
-        recordFailedAttempt();
-        return false;
+        valid = (pin == "0000");
+    } else {
+        valid = verifyPin(pin, adminHash);
     }
 
-    if (verifyPin(pin, adminHash)) {
+    if (valid) {
         resetFailedAttempts();
         outToken = generateToken();
-        for (int i = 0; i < MAX_SESSIONS; i++) {
-            if (!sessions[i].active) {
-                sessions[i] = {outToken, -1, millis() + SESSION_DURATION, true};
-                return true;
-            }
-        }
+        int slot = allocSessionSlot();
+        sessions[slot] = {outToken, -1, millis() + SESSION_DURATION, true};
+        return true;
     }
-    
+
     recordFailedAttempt();
     return false;
 }
@@ -139,20 +155,16 @@ bool AuthManager::loginPlayer(int playerId, const String& pin, const String& sto
     if (verifyPin(pin, storedHash)) {
         resetFailedAttempts();
         outToken = generateToken();
-        // Evict old session for this player if exists
         for (int i = 0; i < MAX_SESSIONS; i++) {
             if (sessions[i].active && sessions[i].playerId == playerId) {
                 sessions[i].active = false;
             }
         }
-        for (int i = 0; i < MAX_SESSIONS; i++) {
-            if (!sessions[i].active) {
-                sessions[i] = {outToken, playerId, millis() + SESSION_DURATION, true};
-                return true;
-            }
-        }
+        int slot = allocSessionSlot();
+        sessions[slot] = {outToken, playerId, millis() + SESSION_DURATION, true};
+        return true;
     }
-    
+
     recordFailedAttempt();
     return false;
 }
@@ -180,7 +192,7 @@ void AuthManager::logout(const String& token) {
 void AuthManager::cleanupSessions() {
     unsigned long now = millis();
     for (int i = 0; i < MAX_SESSIONS; i++) {
-        if (sessions[i].active && (now > sessions[i].expiresAt)) {
+        if (sessions[i].active && (long)(now - sessions[i].expiresAt) > 0) {
             sessions[i].active = false;
         }
     }

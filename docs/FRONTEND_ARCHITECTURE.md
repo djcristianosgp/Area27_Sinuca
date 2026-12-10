@@ -25,8 +25,8 @@ O frontend embarcado foi reestruturado para oferecer uma experiência moderna, m
   - **Modais e Feedback**: `toast()`, `confirmDialog()` (Promise-based) e `promptAuth()` (login de jogador ou admin).
   - **Roteador por Página (`Pages`)**: inicializa apenas o controlador correspondente ao atributo `data-page` do `<body>`.
 
-- **Páginas HTML (`13` telas)**:
-  - `index.html` (`dashboard`), `match.html` (`match`), `players.html` (`players`), `profile.html` (`profile`), `ranking.html` (`ranking`), `history.html` (`history`), `tv.html` (`tv`), `championship.html` (`championship`), `seasons.html` (`seasons`), `hall.html` (`hall`), `settings.html` (`settings`), `wifi.html` (`wifi`), `about.html` (`about`).
+- **Pipeline de Build**: `scripts/build_web.py` minifica e comprime os 16 arquivos com `gzip` nível 9 (~29,4 KB em `PROGMEM`), servidos por `WebServerManager.cpp` com `Content-Encoding: gzip` e `Cache-Control: public, max-age=3600` para CSS/JS.
+- **Integração de Segurança**: `settings.html` consulta `GET /settings/auth/status` para exibir a configuração inicial do PIN apenas quando necessário, e informa explicitamente a limitação de OTA no ESP-01 (1 MB).
 
 ## 3. Pipeline de Build e Otimização (`scripts/build_web.py`)
 1. Minifica HTML, CSS e JS em Python puro (zero dependências externas).

@@ -44,11 +44,15 @@ bool WebServerManager::checkAuthAdmin() {
 }
 
 bool WebServerManager::checkAuthAny() {
+    int pid = 0;
+    return checkAuthAny(pid);
+}
+
+bool WebServerManager::checkAuthAny(int& outPlayerId) {
     String token;
     if (extractToken(token)) {
-        int pid;
-        if (auth.validateToken(token, pid)) {
-            return true; 
+        if (auth.validateToken(token, outPlayerId)) {
+            return true;
         }
     }
     server.send(401, "application/json", "{\"error\":\"Acesso negado. Autenticação necessária.\"}");
@@ -62,6 +66,10 @@ bool checkAuthAdmin(ESP8266WebServer& srv) {
 
 bool checkAuthAny(ESP8266WebServer& srv) {
     return webMgr.checkAuthAny();
+}
+
+bool checkAuthAny(ESP8266WebServer& srv, int& outPlayerId) {
+    return webMgr.checkAuthAny(outPlayerId);
 }
 
 bool WebServerManager::handleFileRead(String path) {
@@ -103,6 +111,7 @@ bool WebServerManager::handleFileRead(String path) {
 
 void WebServerManager::begin() {
     server.collectHeaders("Authorization");
+    storage.loadSeasons(seasonsHistory, seasonCount);
 
     // REST API v1 Routes
     server.on("/api/v1/tv", HTTP_GET, [this]() {
@@ -127,13 +136,18 @@ void WebServerManager::begin() {
 
     server.on("/api/v1/seasons", HTTP_GET, [this]() {
         server.sendHeader("Access-Control-Allow-Origin", "*");
-        String json = "[\n";
+        JsonDocument doc;
+        JsonArray arr = doc.to<JsonArray>();
         for (int i = 0; i < seasonCount; i++) {
-            json += "  {\"id\":" + String(seasonsHistory[i].id) + ",\"name\":\"" + seasonsHistory[i].name + "\",\"champion\":\"" + seasonsHistory[i].champion + "\",\"vice\":\"" + seasonsHistory[i].vice + "\",\"third\":\"" + seasonsHistory[i].third + "\"}";
-            if (i < seasonCount - 1) json += ",";
-            json += "\n";
+            JsonObject s = arr.add<JsonObject>();
+            s["id"] = seasonsHistory[i].id;
+            s["name"] = seasonsHistory[i].name;
+            s["champion"] = seasonsHistory[i].champion;
+            s["vice"] = seasonsHistory[i].vice;
+            s["third"] = seasonsHistory[i].third;
         }
-        json += "]";
+        String json;
+        serializeJson(doc, json);
         server.send(200, "application/json", json);
     });
 
@@ -142,16 +156,31 @@ void WebServerManager::begin() {
         if (!checkAuthAdmin()) return;
 
         if (playerMgr.playerCount > 0) {
-            int top1 = 0;
-            int maxElo = -1;
-            for (int i = 0; i < playerMgr.playerCount; i++) {
-                if (playerMgr.players[i].elo > maxElo) { maxElo = playerMgr.players[i].elo; top1 = i; }
+            int idx[3] = {-1, -1, -1};
+            for (int k = 0; k < 3; k++) {
+                int best = -1;
+                int maxElo = -1;
+                for (int i = 0; i < playerMgr.playerCount; i++) {
+                    if (i == idx[0] || i == idx[1]) continue;
+                    if (playerMgr.players[i].elo > maxElo) {
+                        maxElo = playerMgr.players[i].elo;
+                        best = i;
+                    }
+                }
+                idx[k] = best;
             }
-            playerMgr.players[top1].titles_count++;
+            if (idx[0] >= 0) playerMgr.players[idx[0]].titles_count++;
 
             if (seasonCount < MAX_SEASONS) {
-                seasonsHistory[seasonCount] = { seasonCount + 1, "Temporada Mês " + String(seasonCount + 1), playerMgr.players[top1].nome, "Vice-Campeão", "Terceiro Colocado" };
+                seasonsHistory[seasonCount] = {
+                    seasonCount + 1,
+                    "Temporada " + String(seasonCount + 1),
+                    idx[0] >= 0 ? playerMgr.players[idx[0]].nome : "-",
+                    idx[1] >= 0 ? playerMgr.players[idx[1]].nome : "-",
+                    idx[2] >= 0 ? playerMgr.players[idx[2]].nome : "-"
+                };
                 seasonCount++;
+                storage.saveSeasons(seasonsHistory, seasonCount);
             }
         }
 
@@ -181,6 +210,7 @@ void WebServerManager::begin() {
                 // Reload memory state
                 playerMgr.begin();
                 matchMgr.begin();
+                storage.loadSeasons(seasonsHistory, seasonCount);
                 server.send(200, "application/json", "{\"success\":true,\"message\":\"Backup importado com sucesso\"}");
             } else {
                 server.send(400, "application/json", "{\"error\":\"Falha ao processar arquivo de backup\"}");
@@ -206,12 +236,9 @@ void WebServerManager::begin() {
         
         String binUrl = "";
         if (server.hasArg("plain")) {
-            String body = server.arg("plain");
-            int urlPos = body.indexOf("\"url\":\"");
-            if (urlPos != -1) {
-                int start = body.indexOf("\"", urlPos + 6) + 1;
-                int end = body.indexOf("\"", start);
-                binUrl = body.substring(start, end);
+            JsonDocument doc;
+            if (!deserializeJson(doc, server.arg("plain"))) {
+                binUrl = doc["url"] | "";
             }
         }
         if (binUrl.length() == 0) {
@@ -249,43 +276,49 @@ void WebServerManager::begin() {
         server.send(200, "application/json", "{\"success\":true,\"message\":\"Ranking zerado\"}");
     });
 
+    server.on("/settings/auth/status", HTTP_GET, [this]() {
+        server.sendHeader("Access-Control-Allow-Origin", "*");
+        server.send(200, "application/json", String("{\"configured\":") + (auth.isAdminConfigured() ? "true" : "false") + "}");
+    });
+
     server.on("/settings/auth", HTTP_POST, [this]() {
         server.sendHeader("Access-Control-Allow-Origin", "*");
-        if (!server.hasArg("plain")) return;
-        String body = server.arg("plain");
-        String pin = "";
-        int pinPos = body.indexOf("\"pin\":\"");
-        if (pinPos != -1) {
-            int pStart = body.indexOf("\"", pinPos + 5) + 1;
-            int pEnd = body.indexOf("\"", pStart);
-            pin = body.substring(pStart, pEnd);
+        if (!server.hasArg("plain")) {
+            server.send(400, "application/json", "{\"error\":\"Body ausente\"}");
+            return;
         }
+        JsonDocument doc;
+        if (deserializeJson(doc, server.arg("plain"))) {
+            server.send(400, "application/json", "{\"error\":\"JSON inválido\"}");
+            return;
+        }
+        String pin = doc["pin"] | "";
 
         String token;
         if (auth.loginAdmin(pin, token)) {
             server.send(200, "application/json", "{\"success\":true,\"token\":\"" + token + "\",\"message\":\"Acesso liberado\"}");
         } else {
-            server.send(401, "application/json", "{\"error\":\"PIN de Administrador incorreto. Tente novamente.\"}");
+            server.send(401, "application/json", "{\"error\":\"PIN de Administrador incorreto ou bloqueado temporariamente.\"}");
         }
     });
 
     server.on("/settings/auth/config", HTTP_POST, [this]() {
         server.sendHeader("Access-Control-Allow-Origin", "*");
-        if (auth.isAdminConfigured()) {
-            server.send(403, "application/json", "{\"error\":\"Administrador já configurado\"}");
+        if (auth.isAdminConfigured() && !checkAuthAdmin()) {
             return;
         }
-        
-        if (!server.hasArg("plain")) return;
-        String body = server.arg("plain");
-        String pin = "";
-        int pinPos = body.indexOf("\"pin\":\"");
-        if (pinPos != -1) {
-            int pStart = body.indexOf("\"", pinPos + 5) + 1;
-            int pEnd = body.indexOf("\"", pStart);
-            pin = body.substring(pStart, pEnd);
+
+        if (!server.hasArg("plain")) {
+            server.send(400, "application/json", "{\"error\":\"Body ausente\"}");
+            return;
         }
-        
+        JsonDocument doc;
+        if (deserializeJson(doc, server.arg("plain"))) {
+            server.send(400, "application/json", "{\"error\":\"JSON inválido\"}");
+            return;
+        }
+        String pin = doc["pin"] | "";
+
         if (auth.configureAdminPin(pin)) {
             server.send(200, "application/json", "{\"success\":true,\"message\":\"PIN Administrativo configurado com sucesso!\"}");
         } else {

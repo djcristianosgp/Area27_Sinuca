@@ -2,33 +2,30 @@
 
 ## 1. Resumo de Compilação e Memória (PlatformIO)
 
-| Ambiente | Alvo | Flash Antes | Flash Depois | Economia | RAM Depois | Status |
+| Ambiente | Alvo | Flash Antes (Baseline) | Flash Atual (Estabilizado) | Economia vs Baseline | RAM Atual | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `esp01_1m` | ESP8266 ESP-01 (1MB) | 650.685 / 761.840 B (85,4%) | **554.613 / 761.840 B (72,8%)** | **-96.072 B (-12,6%)** | 42.540 / 81.920 B (51,9%) | **SUCCESS** |
-| `nodemcuv2` | NodeMCU 1.0 (4MB) | — | **554.613 / 1.044.464 B (53,1%)** | — | 42.540 / 81.920 B (51,9%) | **SUCCESS** |
+| `esp01_1m` | ESP8266 ESP-01 (1MB) | 650.685 / 761.840 B (85,4%) | **562.773 / 761.840 B (73,9%)** | **-87.912 B (-11,5%)** | 43.176 / 81.920 B (52,7%) | **SUCCESS** |
+| `nodemcuv2` | NodeMCU 1.0 (4MB) | — | **562.773 / 1.044.464 B (53,9%)** | — | 43.176 / 81.920 B (52,7%) | **SUCCESS** |
 
 ## 2. Otimização de Assets (`scripts/build_web.py`)
-- **Total bruto (HTML + CSS + JS)**: `121.393 bytes`
-- **Total comprimido em Flash (`gzip` nível 9 em `PROGMEM`)**: `29.294 bytes` (~28,6 KB)
-- **Detalhamento**:
-  - `css/app.css`: `16.972 B` → `3.311 B` (gzip)
-  - `js/api.js`: `3.988 B` → `1.334 B` (gzip)
-  - `js/app.js`: `77.609 B` → `15.938 B` (gzip)
-  - 13 páginas HTML (`index`, `match`, `players`, `profile`, `ranking`, `history`, `seasons`, `hall`, `championship`, `tv`, `settings`, `wifi`, `about`): `8.711 B` somados (gzip)
+- **Total bruto (HTML + CSS + JS)**: `121.758 bytes`
+- **Total comprimido em Flash (`gzip` nível 9 em `PROGMEM`)**: `29.407 bytes` (~28,7 KB)
 
-## 3. Verificações Executadas
-1. **Sintaxe JavaScript**: `node --check` executado em `js/api.js` e `js/app.js` — **PASS** (0 erros de sintaxe).
-2. **Pipeline `build_web.py`**: Geração de `WebPages.h` com todos os 16 arquivos sem avisos de arquivo ausente — **PASS**.
-3. **Compilação `esp01_1m` e `nodemcuv2`**: `pio run -e esp01_1m -e nodemcuv2` — **PASS** (ambos compilados com sucesso).
-4. **Cobertura de Rotas HTTP (`WebServerManager.cpp`)**:
-   - `/`, `/index.html`, `/match.html`, `/players.html`, `/profile.html`, `/ranking.html`, `/history.html`, `/seasons.html`, `/hall.html`, `/championship.html`, `/tv`, `/tv.html`, `/settings.html`, `/wifi.html`, `/about.html`
-   - `/css/app.css` (alias `/style.css`), `/js/api.js` (alias `/api.js`), `/js/app.js` (alias `/app.js`)
-   - Todas servidas com `Content-Encoding: gzip` e `Cache-Control: public, max-age=3600` para CSS/JS.
-5. **Dependências Externas**: Nenhuma dependência externa (sem Tailwind CDN, sem Google Fonts, sem bibliotecas externas).
+## 3. Testes Automatizados Executados
+1. **Suíte de Contrato de API e Integridade (`python tests/test_api_contract.py` contra `scripts/dev_server.py`)**: **7/7 PASS** (`0.817s`):
+   - `test_01_admin_login_and_pin_config`: status de configuração, rejeição de PIN errado (`401`), login admin, alteração de PIN e bloqueio de reconfiguração sem autenticação.
+   - `test_02_player_login_valid_and_invalid`: validação real de PIN de jogador (`401` para PIN incorreto, `200` para válido).
+   - `test_03_impersonation_blocked`: bloqueio (`403`) ao tentar criar partida, aceitar/recusar convite, entrar em sala, finalizar ou cancelar partida em nome de outro jogador.
+   - `test_04_match_invites_and_join_2p_3p_4p`: criação, rejeição de convite, entrada por código e lotação para 2, 3 e 4 jogadores.
+   - `test_05_match_finish_validation_and_double_finish`: conflito de partida ativa (`409`), bloqueio com convite pendente (`400`), vencedor fora da partida (`400`), bolas inválidas (`400`), finalização válida com atualização de ELO e bloqueio de dupla finalização (`400`).
+   - `test_06_cancel_generates_no_stats`: cancelamento de partida sem alterar estatísticas ou histórico.
+   - `test_07_backup_export_and_import`: exportação incluindo `players`, `history` e `seasons`, limpeza e restauração completa.
+2. **Sintaxe JavaScript (`node --check`)**: `js/api.js` e `js/app.js` — **PASS**.
+3. **Compilação Firmware (`pio run -e esp01_1m -e nodemcuv2`)**: **PASS** (0 erros, 0 warnings no código do projeto).
 
-## 4. Testes Funcionais Recomendados em Hardware Real
+## 4. Limitações que Exigem Testes em Hardware Físico
 *(Não executados neste ambiente por ausência de placa ESP8266 física conectada na porta COM6):*
-- Fluxo completo de criação, convite e finalização de partida com hardware ligado.
-- Portal Cativo em modo AP (`Area27-Sinuca-Config` em `192.168.4.1`) em smartphone Android/iOS.
-- Exibição contínua do Painel TV (`/tv`) em resolução 1080p.
-- Exportação/importação de backup e atualização OTA em rede local.
+- Gravação via USB/Serial e boot real em ESP-01 (1 MB) com LittleFS populado.
+- Captive Portal em modo AP (`Area27-Sinuca-Config` em `192.168.4.1`) em smartphone Android/iOS.
+- Estabilidade contínua do Painel TV (`/tv`) por longas horas em rede local.
+- Atualização OTA real em `nodemcuv2` (4 MB) — **nota**: OTA via rede não é viável no ESP-01 (1 MB) devido ao tamanho do binário (~562 KB > 50% da partição de ~744 KB).

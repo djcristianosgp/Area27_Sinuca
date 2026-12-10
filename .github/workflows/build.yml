@@ -1,49 +1,60 @@
-name: Build & Release ESP8266 Firmware
+name: Build & Validate ESP8266 Firmware
 
 on:
   push:
     branches:
       - main
+      - fix/**
+      - dev/**
     paths:
       - 'Area27_Sinuca/**'
+      - 'tests/**'
+      - 'platformio.ini'
       - '.github/workflows/build.yml'
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   build:
-    name: Build ESP8266 & Update firmware.bin
+    name: Build ESP8266 (esp01_1m & nodemcuv2)
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Arduino CLI
-        uses: arduino/setup-arduino-cli@v2
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-      - name: Install ESP8266 Board Core and Libraries
+      - name: Install PlatformIO
+        run: python -m pip install --upgrade pip platformio
+
+      - name: Generate WebPages.h (Gzip PROGMEM)
+        run: python Area27_Sinuca/scripts/build_web.py
+
+      - name: Run API Contract Tests
+        run: python tests/test_api_contract.py
+
+      - name: Build esp01_1m & nodemcuv2
         run: |
-          arduino-cli core update-index --additional-urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
-          arduino-cli core install esp8266:esp8266 --additional-urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
-          arduino-cli lib install ArduinoJson
+          pio run -e esp01_1m -e nodemcuv2 | tee build_output.log
+          echo "### Firmware Build Size Report" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -E "Environment|esp01_1m|nodemcuv2|RAM:|Flash:|SUCCESS" build_output.log >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Compile ESP8266 Firmware
-        run: |
-          arduino-cli compile --fqbn esp8266:esp8266:generic --additional-urls https://arduino.esp8266.com/stable/package_esp8266com_index.json --output-dir ./build ./Area27_Sinuca/Area27_Sinuca.ino
-          cp ./build/Area27_Sinuca.ino.bin ./Area27_Sinuca/firmware.bin
-
-      - name: Upload Artifact
+      - name: Upload ESP-01 (1MB) Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: firmware-bin
-          path: ./Area27_Sinuca/firmware.bin
+          name: firmware-esp01_1m
+          path: .pio/build/esp01_1m/firmware.bin
 
-      - name: Commit and Push Updated firmware.bin
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add ./Area27_Sinuca/firmware.bin
-          git diff --staged --quiet || (git commit -m "auto: build & update firmware.bin [skip ci]" && git push)
+      - name: Upload NodeMCU v2 (4MB) Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-nodemcuv2
+          path: .pio/build/nodemcuv2/firmware.bin

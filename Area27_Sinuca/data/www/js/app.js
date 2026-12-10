@@ -1170,7 +1170,14 @@
         const ok = Api.isAdmin();
         gate.classList.toggle('hidden', ok);
         body.classList.toggle('hidden', !ok);
-        if (ok) loadPlayersSelect();
+        if (ok) {
+          loadPlayersSelect();
+        } else {
+          Api.get('/settings/auth/status').then(function (st) {
+            const box = document.getElementById('adm-first-setup');
+            if (box && st) box.classList.toggle('hidden', !!st.configured);
+          }).catch(function () {});
+        }
       }
 
       async function loadPlayersSelect() {

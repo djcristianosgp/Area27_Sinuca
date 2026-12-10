@@ -146,51 +146,49 @@ void StorageManager::migrateLegacyPlayers(const String& content, Player players[
 }
 
 bool StorageManager::loadPlayers(Player players[], int& playerCount, int& nextPlayerId) {
-    if (!LittleFS.exists("/players.json")) {
+    if (!LittleFS.exists("/players.json") && !LittleFS.exists("/players.json.bak")) {
         playerCount = 0;
         nextPlayerId = 1;
         return savePlayers(players, playerCount);
     }
-    
-    // Read raw to check schema
-    File file = LittleFS.open("/players.json", "r");
-    if (!file) return false;
-    String content = file.readString();
-    file.close();
-    
-    // Check if it's the new schema (object with version) or old schema (array)
-    content.trim();
-    if (content.startsWith("[")) {
-        // Legacy
-        migrateLegacyPlayers(content, players, playerCount, nextPlayerId);
-        return true;
+
+    if (LittleFS.exists("/players.json")) {
+        File file = LittleFS.open("/players.json", "r");
+        if (file) {
+            String content = file.readString();
+            file.close();
+            content.trim();
+            if (content.startsWith("[")) {
+                migrateLegacyPlayers(content, players, playerCount, nextPlayerId);
+                return true;
+            }
+        }
     }
-    
+
     JsonDocument doc;
-    DeserializationError error = deserializeJson(doc, content);
-    if (error) return false;
-    
+    if (!readJson("/players.json", doc)) return false;
+
     int version = doc["schema_version"] | 1;
-    if (version >= 2) {
+    if (version >= 2 && doc["players"].is<JsonArray>()) {
         JsonArray arr = doc["players"].as<JsonArray>();
         playerCount = 0;
         nextPlayerId = 1;
         for (JsonObject p : arr) {
             if (playerCount >= 50) break;
-            
-            players[playerCount].id = p["id"];
-            players[playerCount].nome = p["nome"].as<String>();
-            players[playerCount].telefone = p["telefone"].as<String>();
-            players[playerCount].senha = p["senha"].as<String>();
-            players[playerCount].elo = p["elo"];
-            players[playerCount].vitorias = p["vitorias"];
-            players[playerCount].derrotas = p["derrotas"];
-            players[playerCount].peak_elo = p["peak_elo"];
-            players[playerCount].max_win_streak = p["max_win_streak"];
-            players[playerCount].current_streak = p["current_streak"];
-            players[playerCount].titles_count = p["titles_count"];
-            players[playerCount].shutout_count = p["shutout_count"];
-            
+
+            players[playerCount].id = p["id"] | 0;
+            players[playerCount].nome = p["nome"] | "";
+            players[playerCount].telefone = p["telefone"] | "";
+            players[playerCount].senha = p["senha"] | "";
+            players[playerCount].elo = p["elo"] | 1000;
+            players[playerCount].vitorias = p["vitorias"] | 0;
+            players[playerCount].derrotas = p["derrotas"] | 0;
+            players[playerCount].peak_elo = p["peak_elo"] | 1000;
+            players[playerCount].max_win_streak = p["max_win_streak"] | 0;
+            players[playerCount].current_streak = p["current_streak"] | 0;
+            players[playerCount].titles_count = p["titles_count"] | 0;
+            players[playerCount].shutout_count = p["shutout_count"] | 0;
+
             if (players[playerCount].id >= nextPlayerId) {
                 nextPlayerId = players[playerCount].id + 1;
             }
@@ -225,37 +223,31 @@ bool StorageManager::savePlayers(Player players[], int playerCount) {
 }
 
 bool StorageManager::loadHistory(MatchHistoryItem history[], int& historyCount) {
-    if (!LittleFS.exists("/matches.json")) {
+    if (!LittleFS.exists("/matches.json") && !LittleFS.exists("/matches.json.bak")) {
         historyCount = 0;
         return true;
     }
-    
-    File file = LittleFS.open("/matches.json", "r");
-    if (!file) return false;
-    String content = file.readString();
-    file.close();
-    
+
     JsonDocument doc;
-    DeserializationError error = deserializeJson(doc, content);
-    if (error) {
+    if (!readJson("/matches.json", doc)) {
         historyCount = 0;
         return false;
     }
-    
+
     int version = doc["schema_version"] | 1;
-    if (version >= 2) {
+    if (version >= 2 && doc["history"].is<JsonArray>()) {
         JsonArray arr = doc["history"].as<JsonArray>();
         historyCount = 0;
         for (JsonObject m : arr) {
             if (historyCount >= 50) break;
-            history[historyCount].id = m["id"];
-            history[historyCount].matchType = m["matchType"].as<String>();
-            history[historyCount].p1_id = m["p1_id"];
-            history[historyCount].p2_id = m["p2_id"];
-            history[historyCount].winner_id = m["winner_id"];
-            history[historyCount].loser_balls = m["loser_balls"];
-            history[historyCount].elo_delta = m["elo_delta"];
-            history[historyCount].date_str = m["date_str"].as<String>();
+            history[historyCount].id = m["id"] | 0;
+            history[historyCount].matchType = m["matchType"] | "par_impar_2p";
+            history[historyCount].p1_id = m["p1_id"] | 0;
+            history[historyCount].p2_id = m["p2_id"] | 0;
+            history[historyCount].winner_id = m["winner_id"] | 0;
+            history[historyCount].loser_balls = m["loser_balls"] | 0;
+            history[historyCount].elo_delta = m["elo_delta"] | 0;
+            history[historyCount].date_str = m["date_str"] | "";
             historyCount++;
         }
     }
@@ -281,6 +273,50 @@ bool StorageManager::saveHistory(MatchHistoryItem history[], int historyCount) {
     
     return writeAtomic("/matches.json", doc);
 }
+
+bool StorageManager::loadSeasons(SeasonRecord seasons[], int& seasonCount) {
+    if (!LittleFS.exists("/seasons.json") && !LittleFS.exists("/seasons.json.bak")) {
+        seasonCount = 0;
+        return true;
+    }
+
+    JsonDocument doc;
+    if (!readJson("/seasons.json", doc)) {
+        seasonCount = 0;
+        return false;
+    }
+
+    if (doc["seasons"].is<JsonArray>()) {
+        JsonArray arr = doc["seasons"].as<JsonArray>();
+        seasonCount = 0;
+        for (JsonObject s : arr) {
+            if (seasonCount >= 12) break;
+            seasons[seasonCount].id = s["id"] | (seasonCount + 1);
+            seasons[seasonCount].name = s["name"] | "";
+            seasons[seasonCount].champion = s["champion"] | "";
+            seasons[seasonCount].vice = s["vice"] | "";
+            seasons[seasonCount].third = s["third"] | "";
+            seasonCount++;
+        }
+    }
+    return true;
+}
+
+bool StorageManager::saveSeasons(SeasonRecord seasons[], int seasonCount) {
+    JsonDocument doc;
+    doc["schema_version"] = 2;
+    JsonArray arr = doc["seasons"].to<JsonArray>();
+    for (int i = 0; i < seasonCount; i++) {
+        JsonObject s = arr.add<JsonObject>();
+        s["id"] = seasons[i].id;
+        s["name"] = seasons[i].name;
+        s["champion"] = seasons[i].champion;
+        s["vice"] = seasons[i].vice;
+        s["third"] = seasons[i].third;
+    }
+    return writeAtomic("/seasons.json", doc);
+}
+
 String StorageManager::exportBackup() {
     JsonDocument doc;
     
@@ -324,11 +360,21 @@ String StorageManager::exportBackup() {
         }
     }
     
-    // Seasons (read from WebServerManager's global if possible, but they are in WebServerManager.cpp)
-    // For now we will assume WebServerManager handles seasons, so let's just create an empty array 
-    // or we can read a file if it exists. Actually, seasons are only in WebServerManager memory.
-    // Let's just create a basic structure.
-    
+    // Seasons
+    JsonArray seasonsArr = doc["seasons"].to<JsonArray>();
+    SeasonRecord tempSeasons[12];
+    int seasonCount = 0;
+    if (loadSeasons(tempSeasons, seasonCount)) {
+        for (int i = 0; i < seasonCount; i++) {
+            JsonObject s = seasonsArr.add<JsonObject>();
+            s["id"] = tempSeasons[i].id;
+            s["name"] = tempSeasons[i].name;
+            s["champion"] = tempSeasons[i].champion;
+            s["vice"] = tempSeasons[i].vice;
+            s["third"] = tempSeasons[i].third;
+        }
+    }
+
     String output;
     serializeJson(doc, output);
     return output;
@@ -337,28 +383,49 @@ String StorageManager::exportBackup() {
 bool StorageManager::importBackup(const String& payload) {
     JsonDocument doc;
     DeserializationError error = deserializeJson(doc, payload);
-    
+
     if (error) {
         Serial.println("Import Backup: erro de parsing JSON");
         return false;
     }
-    
-    if (!doc.containsKey("players") || !doc.containsKey("history")) {
-        Serial.println("Import Backup: JSON invalido");
+
+    if (!doc["players"].is<JsonArray>() || !doc["history"].is<JsonArray>()) {
+        Serial.println("Import Backup: JSON invalido (players/history ausentes)");
         return false;
     }
-    
-    // Escrever atômico players
+
+    JsonArray pArr = doc["players"].as<JsonArray>();
+    JsonArray hArr = doc["history"].as<JsonArray>();
+    if (pArr.size() > 50 || hArr.size() > 50) {
+        Serial.println("Import Backup: limite de registros excedido");
+        return false;
+    }
+    for (JsonObject p : pArr) {
+        if (!p["id"].is<int>() || !p["nome"].is<const char*>()) return false;
+    }
+    for (JsonObject m : hArr) {
+        if (!m["id"].is<int>() || !m["winner_id"].is<int>()) return false;
+    }
+    if (doc["seasons"].is<JsonArray>()) {
+        if (doc["seasons"].as<JsonArray>().size() > 12) return false;
+    }
+
     JsonDocument docPlayers;
     docPlayers["schema_version"] = 2;
     docPlayers["players"] = doc["players"];
     if (!writeAtomic("/players.json", docPlayers)) return false;
-    
-    // Escrever atômico history
+
     JsonDocument docHistory;
     docHistory["schema_version"] = 2;
     docHistory["history"] = doc["history"];
     if (!writeAtomic("/matches.json", docHistory)) return false;
-    
+
+    if (doc["seasons"].is<JsonArray>()) {
+        JsonDocument docSeasons;
+        docSeasons["schema_version"] = 2;
+        docSeasons["seasons"] = doc["seasons"];
+        if (!writeAtomic("/seasons.json", docSeasons)) return false;
+    }
+
     return true;
 }

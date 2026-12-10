@@ -46,5 +46,6 @@ extern MatchManager matchMgr;
 
 // Global helper declarations
 extern bool checkAuthAny(ESP8266WebServer& server);
+extern bool checkAuthAny(ESP8266WebServer& server, int& outPlayerId);
 
 #endif // MATCH_MANAGER_H

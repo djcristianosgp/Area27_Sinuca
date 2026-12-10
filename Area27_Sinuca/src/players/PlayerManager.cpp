@@ -26,25 +26,24 @@ void PlayerManager::load() {
 }
 
 String PlayerManager::getPlayersJSON() {
-    String json = "[\n";
+    JsonDocument doc;
+    JsonArray arr = doc.to<JsonArray>();
     for (int i = 0; i < playerCount; i++) {
-        json += "  {\n";
-        json += "    \"id\":" + String(players[i].id) + ",\n";
-        json += "    \"nome\":\"" + players[i].nome + "\",\n";
-        json += "    \"telefone\":\"" + players[i].telefone + "\",\n";
-        json += "    \"elo\":" + String(players[i].elo) + ",\n";
-        json += "    \"vitorias\":" + String(players[i].vitorias) + ",\n";
-        json += "    \"derrotas\":" + String(players[i].derrotas) + ",\n";
-        json += "    \"peak_elo\":" + String(players[i].peak_elo) + ",\n";
-        json += "    \"max_win_streak\":" + String(players[i].max_win_streak) + ",\n";
-        json += "    \"current_streak\":" + String(players[i].current_streak) + ",\n";
-        json += "    \"titles_count\":" + String(players[i].titles_count) + ",\n";
-        json += "    \"shutout_count\":" + String(players[i].shutout_count) + "\n";
-        json += "  }";
-        if (i < playerCount - 1) json += ",";
-        json += "\n";
+        JsonObject p = arr.add<JsonObject>();
+        p["id"] = players[i].id;
+        p["nome"] = players[i].nome;
+        p["telefone"] = players[i].telefone;
+        p["elo"] = players[i].elo;
+        p["vitorias"] = players[i].vitorias;
+        p["derrotas"] = players[i].derrotas;
+        p["peak_elo"] = players[i].peak_elo;
+        p["max_win_streak"] = players[i].max_win_streak;
+        p["current_streak"] = players[i].current_streak;
+        p["titles_count"] = players[i].titles_count;
+        p["shutout_count"] = players[i].shutout_count;
     }
-    json += "]";
+    String json;
+    serializeJson(doc, json);
     return json;
 }
 

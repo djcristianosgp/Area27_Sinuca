@@ -19,8 +19,8 @@
           </label>
           <button type="submit" class="btn btn-primary">Desbloquear Configurações</button>
         </form>
-        <div class="card card-low" style="margin-top:8px">
-          <span class="label-sm">Primeiro acesso? Defina um PIN personalizado (só funciona se ainda não configurado):</span>
+        <div id="adm-first-setup" class="card card-low hidden" style="margin-top:8px">
+          <span class="label-sm">Primeiro acesso? Defina um PIN personalizado:</span>
           <div class="flex gap-sm">
             <input id="adm-new-pin" type="password" inputmode="numeric" minlength="4" maxlength="12" class="input" placeholder="Novo PIN (mín. 4 dígitos)">
             <button type="button" id="btn-setup-pin" class="btn btn-secondary">Definir</button>
@@ -64,7 +64,7 @@
             <h2 class="h3">Sistema &amp; Atualização OTA</h2>
             <span class="mono badge badge-primary">v2.0.7</span>
           </div>
-          <p id="ota-status" class="label-sm">Verifique se há nova versão disponível no GitHub.</p>
+          <p id="ota-status" class="label-sm">Verifique se há nova versão disponível no GitHub. (OTA via rede suportado em placas 4 MB como NodeMCU; no ESP-01 1 MB requer gravação serial.)</p>
           <div class="grid sm-grid-2">
             <button type="button" id="btn-check-ota" class="btn btn-secondary">Verificar atualização</button>
             <button type="button" id="btn-start-ota" class="btn btn-primary hidden">Atualizar agora</button>
